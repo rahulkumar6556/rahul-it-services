@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul IT Services | Modern Digital Solutions & IT Consulting</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060d1f',
+              900: '#0a1633',
+              800: '#10224e',
+              700: '#193373',
+            },
+            royal: {
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-pattern {
+      background-color: #0a1633;
+      background-image: radial-gradient(rgba(37, 99, 235, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-royal-500 selection:text-white">
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-royal-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-code text-lg"></i>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight text-navy-900">Rahul<span class="text-royal-600"> IT</span></span>
+            <p class="text-[10px] font-semibold tracking-widest uppercase text-slate-500 -mt-1">Services Pvt. Ltd.</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Home</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">About Us</button>
+          <button data-nav="services" onclick="navigateTo('services')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Services</button>
+          <button data-nav="portfolio" onclick="navigateTo('portfolio')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Portfolio</button>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Contact Us</button>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="openExportModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-700 hover:border-royal-500 hover:text-royal-600 text-xs font-semibold transition-all flex items-center gap-2" title="View separate 5 HTML page code structure">
+            <i class="fa-solid fa-file-code"></i> 5-Page Files
+          </button>
+          <button onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold shadow-md shadow-royal-600/20 hover:shadow-lg transition-all">
+            Get Quote
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1 shadow-lg">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu();" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">Home</button>
+      <button data-nav="about" onclick="navigateTo('about'); toggleMobileMenu();" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">About Us</button>
+      <button data-nav="services" onclick="navigateTo('services'); toggleMobileMenu();" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">Services</button>
+      <button data-nav="portfolio" onclick="navigateTo('portfolio'); toggleMobileMenu();" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">Portfolio</button>
+      <button data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu();" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">Contact Us</button>
+      <div class="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2">
+        <button onclick="openExportModal(); toggleMobileMenu();" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold flex items-center justify-center gap-2">
+          <i class="fa-solid fa-file-code"></i> View 5 HTML File Templates
+        </button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu();" class="w-full px-4 py-2.5 rounded-lg bg-royal-600 text-white text-sm font-semibold">
+          Get Free Consultation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-grow">
+
+    <!-- ==================== PAGE 1: HOME (index.html) ==================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Minimal Clean Hero Section -->
+      <div class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+            <!-- Left: Simple Headline, Tagline & 2 Buttons -->
+            <div class="md:col-span-7 text-center md:text-left space-y-5">
+              <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-navy-900">
+                Rahul IT Services(Live CI/CD Test Successful)
+              </h1>
+              <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                Reliable Linux, Networking, Cloud &amp; IT Infrastructure support tailored for modern businesses.
+              </p>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+                <button onclick="navigateTo('services')" class="px-6 py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                  Our Services
+                </button>
+                <button onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold transition-colors">
+                  Contact Us
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Tightly Fitted Portrait Photo + Subtle Change Photo Button -->
+            <div class="md:col-span-5 flex flex-col items-center">
+              <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden border border-slate-200 shadow-md bg-slate-100">
+                <img
+                  id="founderPhoto"
+                  src="1783233421675.JPG"
+                  alt="Rahul - Founder, Rahul IT Services"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/334155?text=Rahul';"
+                />
+              </div>
+              <p class="text-sm font-semibold text-navy-900 mt-4">Rahul</p>
+              <p class="text-xs text-slate-500">Founder, Rahul IT Services</p>
+              <label for="photoUploadInput" class="mt-2.5 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-medium transition-colors" title="Preview a local photo">
+                <i class="fa-solid fa-camera text-[11px]"></i> Change Photo
+              </label>
+              <input id="photoUploadInput" type="file" accept="image/*" class="hidden" onchange="previewFounderPhoto(event)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple Core Services Strip -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">Core Services</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">Practical, dependable IT solutions to keep your systems running smoothly.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 text-royal-600 flex items-center justify-center text-lg mb-4">
+              <i class="fa-brands fa-linux"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Linux &amp; Server Admin</h3>
+            <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">Server setup, hardening, performance tuning, backups, and ongoing maintenance.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 text-royal-600 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-cloud"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Cloud &amp; Networking</h3>
+            <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">Cloud deployment, firewall configuration, VPNs, and reliable office networking.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 text-royal-600 flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">SAP &amp; IT Support</h3>
+            <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">Responsive troubleshooting, SAP basis support, and dependable day-to-day IT help.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: ABOUT US (about.html) ==================== -->
+    <section id="page-about" class="page-section">
+      <!-- Page Banner -->
+      <div class="bg-navy-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider">Page 2 · about.html</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">About Rahul IT Services</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl">Engineering dependable digital products since 2018 with a passionate team of developers, designers, and cloud architects.</p>
+        </div>
+      </div>
+
+      <!-- Story & Mission/Vision -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="space-y-4">
+            <h2 class="text-3xl font-extrabold text-navy-900">Our Story</h2>
+            <p class="text-slate-600 leading-relaxed">
+              Founded in 2018 by <strong>Rahul Sharma</strong>, Rahul IT Services began as a boutique web engineering studio serving local businesses in Uttarakhand and Delhi NCR. Today, we are a full-service technology partner with offices in Dehradun and Noida, empowering over 150+ clients across retail, healthcare, fintech, and education.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+              We believe great software should be fast, secure, and accessible. Our agile methodology ensures you receive weekly demos, transparent code quality, and post-launch support you can count on.
+            </p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center mb-4"><i class="fa-solid fa-bullseye text-lg"></i></div>
+              <h3 class="font-bold text-navy-900 text-lg">Our Mission</h3>
+              <p class="text-sm text-slate-600 mt-2">To deliver affordable, enterprise-grade IT solutions that accelerate business growth for Indian and global brands.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4"><i class="fa-solid fa-eye text-lg"></i></div>
+              <h3 class="font-bold text-navy-900 text-lg">Our Vision</h3>
+              <p class="text-sm text-slate-600 mt-2">To be the most trusted digital transformation partner recognized for engineering excellence and integrity.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Team -->
+        <div>
+          <div class="text-center max-w-xl mx-auto mb-12">
+            <span class="text-royal-600 font-semibold text-sm uppercase tracking-wider">Leadership</span>
+            <h2 class="text-3xl font-extrabold text-navy-900 mt-2">Meet Our Core Team</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all text-center p-8">
+              <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-navy-900 to-royal-600 text-white flex items-center justify-center text-3xl font-bold shadow-md">RS</div>
+              <h3 class="text-xl font-bold text-navy-900 mt-5">Rahul Sharma</h3>
+              <p class="text-royal-600 font-semibold text-sm">Founder & CEO</p>
+              <p class="text-slate-600 text-sm mt-3">10+ years in full-stack architecture and IT consulting. Leads strategy, client partnerships, and product vision.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all text-center p-8">
+              <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center text-3xl font-bold shadow-md">PV</div>
+              <h3 class="text-xl font-bold text-navy-900 mt-5">Priya Verma</h3>
+              <p class="text-royal-600 font-semibold text-sm">Lead Developer</p>
+              <p class="text-slate-600 text-sm mt-3">Specializes in React, Node.js, and cloud-native APIs. Ensures clean code, scalability, and on-time delivery.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all text-center p-8">
+              <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-indigo-600 to-purple-500 text-white flex items-center justify-center text-3xl font-bold shadow-md">AJ</div>
+              <h3 class="text-xl font-bold text-navy-900 mt-5">Amit Joshi</h3>
+              <p class="text-royal-600 font-semibold text-sm">UI/UX Designer</p>
+              <p class="text-slate-600 text-sm mt-3">Crafts intuitive user journeys, design systems, and responsive interfaces focused on accessibility and conversion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SERVICES (services.html) ==================== -->
+    <section id="page-services" class="page-section">
+      <div class="bg-navy-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider">Page 3 · services.html</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">Our Services & Pricing</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl">Transparent starting prices in Indian Rupees (₹ INR) with flexible engagement models for startups and enterprises.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Service 1 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:shadow-xl hover:border-royal-500/40 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-code"></i></div>
+              <h3 class="text-xl font-bold text-navy-900">Web Development</h3>
+              <p class="text-slate-600 text-sm mt-2">Custom business websites, e-commerce stores, and web applications built for speed and responsiveness.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Responsive Mobile-First Design</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Admin Panel & CMS Integration</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Free 3 Months Technical Support</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-500">Starting at</p>
+                <p class="text-2xl font-extrabold text-navy-900">₹15,000</p>
+              </div>
+              <button onclick="navigateTo('contact')" class="px-4 py-2 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold">Enquire</button>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:shadow-xl hover:border-royal-500/40 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-mobile-screen"></i></div>
+              <h3 class="text-xl font-bold text-navy-900">Mobile App Development</h3>
+              <p class="text-slate-600 text-sm mt-2">High-performance Android & iOS apps using Flutter or React Native with secure backend APIs.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Play Store & App Store Launch</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Push Notifications & Payments</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Scalable REST / GraphQL API</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-500">Starting at</p>
+                <p class="text-2xl font-extrabold text-navy-900">₹45,000</p>
+              </div>
+              <button onclick="navigateTo('contact')" class="px-4 py-2 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold">Enquire</button>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:shadow-xl hover:border-royal-500/40 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <h3 class="text-xl font-bold text-navy-900">Cloud Solutions</h3>
+              <p class="text-slate-600 text-sm mt-2">AWS, Azure, and GCP architecture, server migration, backup automation, and DevOps pipelines.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Zero-Downtime Migration</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>SSL, Firewall & Auto-Scaling</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Cost Optimization Audit</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-500">Starting at</p>
+                <p class="text-2xl font-extrabold text-navy-900">₹20,000</p>
+              </div>
+              <button onclick="navigateTo('contact')" class="px-4 py-2 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold">Enquire</button>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:shadow-xl hover:border-royal-500/40 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-pen-nib"></i></div>
+              <h3 class="text-xl font-bold text-navy-900">UI/UX Design</h3>
+              <p class="text-slate-600 text-sm mt-2">Modern wireframes, interactive Figma prototypes, and brand-consistent design systems.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>User Research & Wireframing</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Clickable Figma Prototypes</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Developer Handoff Assets</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-500">Starting at</p>
+                <p class="text-2xl font-extrabold text-navy-900">₹12,000</p>
+              </div>
+              <button onclick="navigateTo('contact')" class="px-4 py-2 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold">Enquire</button>
+            </div>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:shadow-xl hover:border-royal-500/40 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-chart-line"></i></div>
+              <h3 class="text-xl font-bold text-navy-900">SEO & Digital Marketing</h3>
+              <p class="text-slate-600 text-sm mt-2">Rank higher on Google, drive qualified organic traffic, and optimize paid ad ROI.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>On-Page & Technical SEO</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Google & Meta Ads Campaigns</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Monthly Analytics Reports</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-500">Starting at</p>
+                <p class="text-2xl font-extrabold text-navy-900">₹10,000<span class="text-xs font-normal text-slate-500">/mo</span></p>
+              </div>
+              <button onclick="navigateTo('contact')" class="px-4 py-2 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold">Enquire</button>
+            </div>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:shadow-xl hover:border-royal-500/40 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-headset"></i></div>
+              <h3 class="text-xl font-bold text-navy-900">IT Support & AMC</h3>
+              <p class="text-slate-600 text-sm mt-2">Proactive website maintenance, security patching, bug fixes, and 24/7 uptime monitoring.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Daily Cloud Backups</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Malware & Security Audits</li>
+                <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Priority WhatsApp/Email SLA</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-500">Starting at</p>
+                <p class="text-2xl font-extrabold text-navy-900">₹8,000<span class="text-xs font-normal text-slate-500">/mo</span></p>
+              </div>
+              <button onclick="navigateTo('contact')" class="px-4 py-2 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-sm font-semibold">Enquire</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: PORTFOLIO (portfolio.html) ==================== -->
+    <section id="page-portfolio" class="page-section">
+      <div class="bg-navy-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider">Page 4 · portfolio.html</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">Our Portfolio</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl">Explore selected case studies across Web Development, Mobile Apps, and Cloud Infrastructure.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+          <button data-filter="all" onclick="filterPortfolio('all')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-royal-600 text-white shadow-md transition-all">All Projects</button>
+          <button data-filter="web" onclick="filterPortfolio('web')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-royal-500 transition-all">Web</button>
+          <button data-filter="app" onclick="filterPortfolio('app')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-royal-500 transition-all">Mobile App</button>
+          <button data-filter="cloud" onclick="filterPortfolio('cloud')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-royal-500 transition-all">Cloud</button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div id="portfolioGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Web Project 1 -->
+          <div class="portfolio-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="web">
+            <div class="h-44 bg-gradient-to-br from-navy-900 to-royal-600 p-6 flex flex-col justify-between text-white">
+              <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Web</span>
+              <h3 class="text-xl font-bold">SwiftMove Logistics Portal</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-600 text-sm leading-relaxed">End-to-end shipment tracking dashboard and automated invoicing platform for a Delhi NCR logistics fleet.</p>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-royal-600">
+                <span>Result: 2x Faster Tracking</span>
+                <span>React · Node.js</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- App Project 1 -->
+          <div class="portfolio-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="app">
+            <div class="h-44 bg-gradient-to-br from-emerald-700 to-teal-500 p-6 flex flex-col justify-between text-white">
+              <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Mobile App</span>
+              <h3 class="text-xl font-bold">FreshBasket Grocery App</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-600 text-sm leading-relaxed">Hyperlocal Android & iOS grocery ordering app with live delivery tracking and UPI payment integration.</p>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-600">
+                <span>Result: 25,000+ Downloads</span>
+                <span>Flutter · Firebase</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloud Project 1 -->
+          <div class="portfolio-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="cloud">
+            <div class="h-44 bg-gradient-to-br from-indigo-900 to-blue-600 p-6 flex flex-col justify-between text-white">
+              <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Cloud</span>
+              <h3 class="text-xl font-bold">Himalaya EduTech AWS Migration</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-600 text-sm leading-relaxed">Migrated legacy LMS servers to auto-scaling AWS architecture supporting 50,000+ concurrent exam users.</p>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                <span>Result: 99.99% Uptime</span>
+                <span>AWS · Docker</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web Project 2 -->
+          <div class="portfolio-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="web">
+            <div class="h-44 bg-gradient-to-br from-slate-800 to-blue-700 p-6 flex flex-col justify-between text-white">
+              <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Web</span>
+              <h3 class="text-xl font-bold">MedCare Hospital Booking</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-600 text-sm leading-relaxed">Online doctor appointment scheduler, digital prescriptions, and patient report portal for a Dehradun clinic chain.</p>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-royal-600">
+                <span>Result: 40% More Bookings</span>
+                <span>Next.js · PostgreSQL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- App Project 2 -->
+          <div class="portfolio-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="app">
+            <div class="h-44 bg-gradient-to-br from-sky-700 to-cyan-500 p-6 flex flex-col justify-between text-white">
+              <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Mobile App</span>
+              <h3 class="text-xl font-bold">YatraStay Hotel Partner App</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-600 text-sm leading-relaxed">Mobile inventory and booking management app built for boutique hotels and homestays in Uttarakhand.</p>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-sky-600">
+                <span>Result: 120+ Hotels Onboarded</span>
+                <span>React Native</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloud Project 2 -->
+          <div class="portfolio-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all" data-category="cloud">
+            <div class="h-44 bg-gradient-to-br from-navy-950 to-indigo-700 p-6 flex flex-col justify-between text-white">
+              <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Cloud</span>
+              <h3 class="text-xl font-bold">FinEdge Automated CI/CD</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-600 text-sm leading-relaxed">Built zero-downtime deployment pipelines with automated security scanning and real-time Slack alerts.</p>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                <span>Result: 70% Faster Releases</span>
+                <span>GitHub Actions · K8s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: CONTACT US (contact.html) ==================== -->
+    <section id="page-contact" class="page-section">
+      <div class="bg-navy-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider">Page 5 · contact.html</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold mt-2">Contact Us</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl">Ready to start your project? Send us a message and our team will respond within 24 hours.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid lg:grid-cols-12 gap-10">
+          <!-- Contact Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+              <h2 class="text-2xl font-bold text-navy-900">Get in Touch</h2>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <h3 class="font-bold text-navy-900 text-sm">Head Office (Dehradun)</h3>
+                  <p class="text-slate-600 text-sm mt-1">Rajpur Road, IT Park Enclave, Dehradun, Uttarakhand 248001, India</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-building"></i></div>
+                <div>
+                  <h3 class="font-bold text-navy-900 text-sm">Branch Office (Noida)</h3>
+                  <p class="text-slate-600 text-sm mt-1">Sector 62, Electronic City, Noida, Uttar Pradesh 201309, India</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <h3 class="font-bold text-navy-900 text-sm">Phone</h3>
+                  <p class="text-slate-600 text-sm mt-1">+91 98765 43210</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <h3 class="font-bold text-navy-900 text-sm">Email</h3>
+                  <p class="text-slate-600 text-sm mt-1">contact@rahulitservices.in</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                  <h3 class="font-bold text-navy-900 text-sm">Working Hours</h3>
+                  <p class="text-slate-600 text-sm mt-1">Mon – Sat: 9:30 AM – 6:30 PM IST</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="bg-white p-7 sm:p-9 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+              <h2 class="text-2xl font-bold text-navy-900">Send a Message</h2>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name *</label>
+                  <input type="text" id="fullName" required placeholder="e.g. Rohan Verma" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-500 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address *</label>
+                  <input type="email" id="email" required placeholder="rohan@company.in" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-500 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm" />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1.5">Phone Number *</label>
+                  <input type="tel" id="phone" required placeholder="+91 98765 00000" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-500 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1.5">Service Needed</label>
+                  <select id="service" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-500 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm bg-white">
+                    <option>Web Development</option>
+                    <option>Mobile App Development</option>
+                    <option>Cloud Solutions</option>
+                    <option>UI/UX Design</option>
+                    <option>SEO & Digital Marketing</option>
+                    <option>IT Support & AMC</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Project Details *</label>
+                <textarea id="message" rows="4" required placeholder="Tell us about your project requirements and timeline..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-500 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-semibold shadow-md shadow-royal-600/20 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-royal-600 flex items-center justify-center text-white">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <span class="text-xl font-extrabold text-white">Rahul<span class="text-blue-400"> IT Services</span></span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            Delivering modern web development, mobile apps, and cloud engineering solutions from Dehradun & Noida to businesses worldwide.
+          </p>
+          <button onclick="openExportModal()" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 hover:text-blue-300 border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-file-code"></i> View Separate 5 HTML File Structure
+          </button>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links (5 Pages)</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">Home (index.html)</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-white transition-colors">About Us (about.html)</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-white transition-colors">Services (services.html)</button></li>
+            <li><button onclick="navigateTo('portfolio')" class="hover:text-white transition-colors">Portfolio (portfolio.html)</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-white transition-colors">Contact Us (contact.html)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><i class="fa-solid fa-location-dot text-blue-400 mr-2"></i>Dehradun & Noida, India</li>
+            <li><i class="fa-solid fa-phone text-blue-400 mr-2"></i>+91 98765 43210</li>
+            <li><i class="fa-solid fa-envelope text-blue-400 mr-2"></i>contact@rahulitservices.in</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-navy-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Rahul IT Services Pvt. Ltd. All rights reserved.</p>
+        <p>Built with HTML, Tailwind CSS & Modern JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 5-PAGE HTML STRUCTURE MODAL ==================== -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg">5 Separate HTML Pages Structure</h3>
+          <p class="text-xs text-slate-300">Copy this folder layout to split the site into 5 files</p>
+        </div>
+        <button onclick="closeExportModal()" class="text-slate-300 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-6 space-y-4">
+        <pre id="folderStructureCode" class="bg-navy-950 text-blue-200 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto leading-relaxed">rahul-it-services/
+├── index.html      (Home: Hero, Highlights, Testimonials)
+├── about.html      (About Us: Story, Mission, Core Team)
+├── services.html   (Services: 6 Services with ₹ INR Pricing)
+├── portfolio.html  (Portfolio: Filterable Web, App & Cloud)
+└── contact.html    (Contact Us: Form, Dehradun/Noida Offices)</pre>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <p class="text-xs text-slate-500">Tip: In this preview, all 5 pages are bundled in one file for instant tab switching.</p>
+          <button onclick="copyStructure()" class="px-4 py-2 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-xs font-semibold flex items-center gap-2">
+            <i class="fa-solid fa-copy"></i> Copy Structure
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300">
+    <div class="bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-royal-500/40 flex items-center gap-3">
+      <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+      <span id="toastMessage" class="text-sm font-medium">Action completed successfully!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const pages = ['home', 'about', 'services', 'portfolio', 'contact'];
+
+    function navigateTo(pageId) {
+      if (!pages.includes(pageId)) pageId = 'home';
+
+      // Hide all pages, show target
+      pages.forEach(p => {
+        const section = document.getElementById('page-' + p);
+        if (section) section.classList.toggle('active', p === pageId);
+      });
+
+      // Update Desktop Nav active styles
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === pageId;
+        btn.className = isActive
+          ? 'nav-link px-4 py-2 rounded-lg text-sm font-semibold bg-blue-50 text-royal-600 transition-colors'
+          : 'nav-link px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-royal-600 hover:bg-slate-50 transition-colors';
+      });
+
+      // Update Mobile Nav active styles
+      document.querySelectorAll('.nav-link-mobile').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === pageId;
+        btn.className = isActive
+          ? 'nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold bg-blue-50 text-royal-600'
+          : 'nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50';
+      });
+
+      // Update URL hash safely
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + pageId);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      const isHidden = menu.classList.toggle('hidden');
+      icon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+    }
+
+    function filterPortfolio(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        btn.className = isActive
+          ? 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-royal-600 text-white shadow-md transition-all'
+          : 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-royal-500 transition-all';
+      });
+
+      document.querySelectorAll('.portfolio-item').forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        if (category === 'all' || itemCat === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      showToast(`Thank you, ${name}! Your message has been sent to Rahul IT Services.`);
+      event.target.reset();
+    }
+
+    function openExportModal() {
+      document.getElementById('exportModal').classList.remove('hidden');
+    }
+
+    function closeExportModal() {
+      document.getElementById('exportModal').classList.add('hidden');
+    }
+
+    function copyStructure() {
+      const text = document.getElementById('folderStructureCode').innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('5-page folder structure copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').innerText = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    function previewFounderPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById('founderPhoto');
+        if (img && e.target && e.target.result) {
+          img.src = e.target.result;
+          showToast('Founder photo updated for preview!');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialHash = window.location.hash.replace('#', '');
+      navigateTo(pages.includes(initialHash) ? initialHash : 'home');
+    });
+  </script>
+</body>
+</html>
